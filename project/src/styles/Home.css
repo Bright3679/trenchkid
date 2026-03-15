@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400&display=swap');
+
+.home-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #080a0e;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Background layers ─── */
+
+.animated-bg { position: absolute; inset: 0; overflow: hidden; }
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: gridDrift 20s linear infinite;
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 48px 48px; }
+}
+
+/* Gradient orbs */
+.orb {
+  position: relative;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.orb-1 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #3b1aff 0%, transparent 70%);
+  top: -120px; left: -80px;
+  animation: orbFloat1 14s ease-in-out infinite;
+}
+.orb-2 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, #ff2d55 0%, transparent 70%);
+  bottom: -80px; right: -60px;
+  animation: orbFloat2 18s ease-in-out infinite;
+}
+.orb-3 {
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, #00e5ff 0%, transparent 70%);
+  top: 50%; left: 55%;
+  animation: orbFloat3 12s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%,100% { opacity: 0.55; transform: translate(0,0) scale(1); }
+  33%     { opacity: 0.75; transform: translate(40px, 30px) scale(1.1); }
+  66%     { opacity: 0.45; transform: translate(20px,-20px) scale(0.95); }
+}
+@keyframes orbFloat2 {
+  0%,100% { opacity: 0.45; transform: translate(0,0) scale(1); }
+  40%     { opacity: 0.65; transform: translate(-30px,-40px) scale(1.15); }
+  70%     { opacity: 0.35; transform: translate(-10px, 20px) scale(0.9); }
+}
+@keyframes orbFloat3 {
+  0%,100% { opacity: 0.3; transform: translate(-50%,-50%) scale(1); }
+  50%     { opacity: 0.5; transform: translate(-50%,-50%) scale(1.2) rotate(30deg); }
+}
+
+/* Particles */
+.particles { position: absolute; inset: 0; }
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  opacity: 0;
+  animation: particleRise linear infinite;
+}
+
+@keyframes particleRise {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-100vh) translateX(var(--dx, 20px)); opacity: 0; }
+}
+
+/* Scanlines */
+.scanline {
+  position: relative;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 3px,
+    rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+}
+
+/* ─── Content ─── */
+
+.home-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.brand-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 12vw, 120px);
+  letter-spacing: 0.12em;
+  color: #fff;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(59,26,255,0.6), 0 0 80px rgba(59,26,255,0.2);
+  animation: logoReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.brand-tagline {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin: 8px 0 0;
+  animation: logoReveal 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes logoReveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

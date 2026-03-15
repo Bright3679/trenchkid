@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500&display=swap');
+
+.header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+
+  backdrop-filter:blur(10px);
+  background:rgba(8,10,14,0.6);
+
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.header-container{
+  max-width:1200px;
+  margin:auto;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:18px 24px;
+}
+
+/* Brand */
+
+.brand{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;
+  letter-spacing:0.15em;
+  color:#fff;
+}
+
+/* Navigation */
+
+.nav-links{
+  display:flex;
+  gap:40px;
+}
+
+.nav-links a{
+  font-family:'Outfit',sans-serif;
+  font-size:14px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+
+  color:rgba(255,255,255,0.75);
+  text-decoration:none;
+
+  transition:all .25s ease;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+/* Cart */
+
+.cart{
+  color:white;
+  cursor:pointer;
+  transition:transform .2s ease;
+}
+
+.cart:hover{
+  transform:scale(1.1);
+}
+
+/* Mobile */
+
+@media (max-width:768px){
+
+  .nav-links{
+    gap:20px;
+  }
+
+  .brand{
+    font-size:24px;
+  }
+
+}
